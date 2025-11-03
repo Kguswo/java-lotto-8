@@ -3,16 +3,21 @@ package lotto.domain;
 import java.util.HashSet;
 import java.util.List;
 
-import static lotto.domain.LottoConfig.LOTTO_SIZE;
-import static lotto.domain.LottoConfig.MAXIMUM_LOTTO_NUMBER;
-import static lotto.domain.LottoConfig.MINIMUM_LOTTO_NUMBER;
+import static lotto.domain.constant.LottoConfig.LOTTO_SIZE;
+import static lotto.domain.constant.LottoConfig.MAXIMUM_LOTTO_NUMBER;
+import static lotto.domain.constant.LottoConfig.MINIMUM_LOTTO_NUMBER;
 import static lotto.exception.ErrorMessage.DUPLICATED_LOTTO_NUMBER;
+import static lotto.exception.ErrorMessage.INVALID_LOTTO_NUMBER_RANGE;
 import static lotto.exception.ErrorMessage.INVALID_LOTTO_SIZE;
 
 /**
  * 번호의 유효성을 검증한다.
  */
 public class LottoValidator {
+
+    private LottoValidator() {
+        throw new AssertionError("유틸리티 클래스는 인스턴스화할 수 없습니다.");
+    }
 
     /**
      * 로또 번호들의 유효성을 검증한다.
@@ -46,7 +51,7 @@ public class LottoValidator {
      */
     private static void validateNumberRange(List<Integer> numbers) {
         if (hasNumberOutOfRange(numbers)) {
-            throw new IllegalArgumentException(INVALID_LOTTO_SIZE);
+            throw new IllegalArgumentException(INVALID_LOTTO_NUMBER_RANGE);
         }
     }
 
